@@ -1,0 +1,22 @@
+# Render Blueprint: deploys public/ as a static site. No build step.
+services:
+  - type: web
+    runtime: static
+    name: workouts
+    buildCommand: echo "No build step"
+    staticPublishPath: ./public
+    previews:
+      generation: automatic
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; connect-src https://api.github.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex

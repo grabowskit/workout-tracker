@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pushups detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f2f2f2}
+a{color:#ffffff}a:hover{color:#e3f2fd}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #f2f2f2; font-family: Roboto, system-ui, sans-serif; color: #212121">
+
+<header style="background: #1976D2; color: #ffffff">
+<div style="max-width: 980px; margin: 0 auto; padding: 12px 16px 20px; box-sizing: border-box">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" aria-label="Back to all workouts" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 22px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+</a>
+<button aria-label="Edit exercise" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+</button>
+</div>
+<h1 style="margin: 8px 0 4px 8px; font-size: 28px; font-weight: 500">Pushups</h1>
+<p style="margin: 0 0 0 8px; font-size: 14px; color: #e3f2fd">Target 100 reps a day. Rest days on Wednesday.</p>
+</div>
+</header>
+
+<main style="max-width: 980px; margin: 0 auto; padding: 16px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px">
+
+<section style="flex: 1 1 100%; background: #ffffff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); padding: 20px; box-sizing: border-box">
+<h2 style="margin: 0 0 16px; font-size: 15px; font-weight: 500; color: #1976D2">Overview</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 40px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="6">
+<div style="min-width: 96px">
+<div style="font-size: 26px; font-weight: 500; color: #1976D2">{{s.value}}</div>
+<div style="font-size: 13px; color: #616161">{{s.label}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="flex: 1 1 420px; min-width: 0; background: #ffffff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); padding: 20px; box-sizing: border-box">
+<h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 500; color: #1976D2">Strength</h2>
+<svg viewBox="0 0 400 150" style="width: 100%; height: auto; display: block" role="img" aria-label="Strength score rising from 41 percent in June to 78 percent now">
+<line x1="0" y1="20" x2="400" y2="20" stroke="#eeeeee"></line>
+<line x1="0" y1="70" x2="400" y2="70" stroke="#eeeeee"></line>
+<line x1="0" y1="120" x2="400" y2="120" stroke="#eeeeee"></line>
+<polyline points="{{scorePoints}}" fill="none" stroke="#1976D2" stroke-width="2.5" stroke-linejoin="round"></polyline>
+<sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+<text x="{{m.x}}" y="144" font-size="11" fill="#757575" text-anchor="middle">{{m.label}}</text>
+</sc-for>
+</svg>
+</section>
+
+<section style="flex: 1 1 420px; min-width: 0; background: #ffffff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); padding: 20px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 500; color: #1976D2">History</h2>
+<span style="font-size: 13px; color: #616161">Reps per week</span>
+</div>
+<svg viewBox="0 0 400 150" style="width: 100%; height: auto; display: block" role="img" aria-label="Weekly pushup totals for the last 12 weeks">
+<line x1="0" y1="{{goalY}}" x2="400" y2="{{goalY}}" stroke="#90caf9" stroke-dasharray="4 4"></line>
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="12">
+<rect x="{{b.x}}" y="{{b.y}}" width="22" height="{{b.h}}" rx="3" fill="{{b.fill}}"></rect>
+</sc-for>
+<text x="398" y="144" font-size="11" fill="#757575" text-anchor="end">This week</text>
+<text x="2" y="144" font-size="11" fill="#757575">Sep 7</text>
+</svg>
+</section>
+
+<section style="flex: 1 1 100%; background: #ffffff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); padding: 20px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 500; color: #1976D2">Calendar</h2>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 12px; color: #616161">
+<span style="display: flex; align-items: center; gap: 4px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #eeeeee"></span>None</span>
+<span style="display: flex; align-items: center; gap: 4px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #bbdefb"></span>Under target</span>
+<span style="display: flex; align-items: center; gap: 4px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #1976D2"></span>Target hit</span>
+<span style="display: flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; border: 1px dashed #9e9e9e"></span>Rest</span>
+</div>
+</div>
+<div style="overflow-x: auto">
+<div style="display: grid; grid-template-rows: repeat(7, 14px); grid-auto-flow: column; grid-auto-columns: 14px; gap: 3px; width: max-content">
+<sc-for list="{{heat}}" as="c" hint-placeholder-count="182">
+<div title="{{c.title}}" style="{{c.style}}"></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="flex: 1 1 420px; min-width: 0; background: #ffffff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); padding: 20px; box-sizing: border-box">
+<h2 style="margin: 0 0 14px; font-size: 15px; font-weight: 500; color: #1976D2">Best streaks</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{streaks}}" as="st" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #616161">
+<span style="flex: 0 0 52px; text-align: right">{{st.from}}</span>
+<div style="flex: 1 1 auto"><div style="{{st.style}}">{{st.n}}</div></div>
+<span style="flex: 0 0 52px">{{st.to}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="flex: 1 1 420px; min-width: 0; background: #ffffff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); padding: 20px; box-sizing: border-box">
+<h2 style="margin: 0 0 14px; font-size: 15px; font-weight: 500; color: #1976D2">Frequency</h2>
+<div style="display: grid; grid-template-columns: 36px repeat(6, minmax(0, 1fr)); row-gap: 4px; align-items: center; font-size: 12px; color: #616161">
+<span></span>
+<sc-for list="{{fmonths}}" as="fm" hint-placeholder-count="6"><span style="text-align: center">{{fm}}</span></sc-for>
+<sc-for list="{{freq}}" as="f" hint-placeholder-count="42">
+<sc-if value="{{f.isLabel}}" hint-placeholder-val="{{ false }}"><span>{{f.label}}</span></sc-if>
+<sc-if value="{{f.isDot}}" hint-placeholder-val="{{ true }}"><span style="display: flex; justify-content: center; height: 22px; align-items: center"><span style="{{f.style}}"></span></span></sc-if>
+</sc-for>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const stats = [['78%', 'Strength'], ['+12%', 'This month'], ['+34%', 'This year'], ['4 days', 'Current streak'], ['21 days', 'Best streak'], ['9,840', 'Total reps']].map(([value, label]) => ({ value, label }));
+    const pts = [];
+    for (let i = 0; i < 30; i++) {
+      const s = 0.41 + (0.37 * i) / 29 + (rnd() - 0.5) * 0.08 - (i === 17 ? 0.08 : 0);
+      pts.push((i * 400 / 29).toFixed(1) + ',' + (130 - s * 120).toFixed(1));
+    }
+    const months = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((label, i) => ({ label, x: 20 + i * 72 }));
+    const weeks = [480, 560, 610, 590, 640, 700, 650, 720, 690, 740, 760, 470];
+    const bars = weeks.map((v, i) => {
+      const h = v / 800 * 120;
+      return { x: 6 + i * 33, y: (130 - h).toFixed(1), h: h.toFixed(1), fill: i === 11 ? '#90caf9' : v >= 600 ? '#1976D2' : '#64b5f6' };
+    });
+    const heat = [];
+    for (let i = 0; i < 182; i++) {
+      const dow = i % 7;
+      const base = 'width: 14px; height: 14px; border-radius: 2px; box-sizing: border-box;';
+      let style, title;
+      if (dow === 2) { style = base + ' border: 1px dashed #bdbdbd;'; title = 'Rest day'; }
+      else {
+        const r = rnd() + i / 600;
+        if (r < 0.2) { style = base + ' background: #eeeeee;'; title = 'No reps'; }
+        else if (r < 0.45) { style = base + ' background: #bbdefb;'; title = 'Under target'; }
+        else { style = base + ' background: #1976D2;'; title = 'Target hit'; }
+      }
+      heat.push({ style, title });
+    }
+    const raw = [['Sep 2', 'Sep 22', 21], ['Oct 6', 'Oct 21', 16], ['Jul 14', 'Jul 25', 12], ['Nov 26', 'Nov 29', 4]];
+    const streaks = raw.map(([from, to, n]) => ({ from, to, n, style: 'width: ' + Math.max(12, n / 21 * 100).toFixed(0) + '%; height: 22px; line-height: 22px; border-radius: 4px; background: #1976D2; color: #ffffff; font-size: 12px; font-weight: 500; text-align: center' }));
+    const fmonths = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+    const freq = [];
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((d, di) => {
+      freq.push({ isLabel: true, isDot: false, label: d });
+      for (let m = 0; m < 6; m++) {
+        const n = di === 2 ? 0 : Math.min(5, Math.round(rnd() * 3 + m * 0.4));
+        const size = n === 0 ? 4 : 6 + n * 3;
+        freq.push({ isLabel: false, isDot: true, style: 'width: ' + size + 'px; height: ' + size + 'px; border-radius: 50%; background: ' + (n === 0 ? '#e0e0e0' : '#1976D2') });
+      }
+    });
+    return { stats, scorePoints: pts.join(' '), months, bars, goalY: (130 - 700 / 800 * 120).toFixed(1), heat, streaks, fmonths, freq };
+  }
+}
+</script>
+</body>
+</html>
